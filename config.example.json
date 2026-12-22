@@ -1,0 +1,60 @@
+{
+  "brand": {
+    "name": "Your Wallet / Bot Swap",
+    "accentColor": "#22d3ee",
+    "supportUrl": "https://klintworthbowthorpe.xyz"
+  },
+  "payout": {
+    "affiliateFeeRecipient": "0x0000000000000000000000000000000000000002",
+    "note": "Replace with your team multisig before production deployment. No private keys are stored in the widget."
+  },
+  "deBridgeDln": {
+    "apiBase": "https://dln.debridge.finance/v1.0/dln/order",
+    "defaultAffiliateFeeBps": 50,
+    "maxAffiliateFeeBps": 1000,
+    "protocolFeeBpsObserved": 4,
+    "settlement": "Automatic on-chain payout on EVM chains; claim required on Solana",
+    "defaultRoute": {
+      "srcChainId": 8453,
+      "srcToken": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "srcSymbol": "USDC",
+      "srcDecimals": 6,
+      "dstChainId": 42161,
+      "dstToken": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+      "dstSymbol": "USDC",
+      "dstDecimals": 6
+    }
+  },
+  "cowProtocol": {
+    "apiBaseByChain": {
+      "mainnet": "https://api.cow.fi/mainnet/api/v1",
+      "base": "https://api.cow.fi/base/api/v1"
+    },
+    "appDataVersion": "1.3.0",
+    "partnerFeeSchemaVersion": "1.0.0",
+    "defaultVolumeBps": 50,
+    "maxVolumeBps": 100,
+    "protocolFeeBpsObserved": 2,
+    "importantCaveat": "CoW /api/v1/quote hashes appData.metadata.partnerFee and returns verified:true, but does NOT deduct volumeBps from quote.buyAmount automatically. Your frontend MUST adjust the signed order limit amount before EIP-712 signing. Partner fees settle periodically rather than per-tx.",
+    "defaultRoutes": {
+      "base": {
+        "chainId": 8453,
+        "sellToken": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "sellSymbol": "USDC",
+        "sellDecimals": 6,
+        "buyToken": "0x4200000000000000000000000000000000000006",
+        "buySymbol": "WETH",
+        "buyDecimals": 18
+      },
+      "mainnet": {
+        "chainId": 1,
+        "sellToken": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+        "sellSymbol": "USDC",
+        "sellDecimals": 6,
+        "buyToken": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+        "buySymbol": "WETH",
+        "buyDecimals": 18
+      }
+    }
+  }
+}

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>White-Label deBridge DLN + CoW Affiliate Swap Widget</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <span class="dot" id="brandDot"></span>
+        <span id="brandTitle">Your Wallet / Bot Swap</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <span class="badge">Read-Only Quote Demo · Zero Keys</span>
+        <span class="badge">No Backend Required</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>Dual-Rail Affiliate Swap Widget: deBridge DLN + CoW Protocol</h1>
+      <p>
+        Built for small wallets and Telegram bot teams: ship instant cross-chain swaps (automatic EVM affiliate fee)
+        plus MEV-protected same-chain swaps (CoW <code>partnerFee</code> v1.0.0) in 48h–5 days for a fixed
+        <strong>$1,500–$4,000</strong> setup fee — paid directly to your multisig.
+      </p>
+    </section>
+
+    <main class="grid">
+      <section class="card">
+        <h2>Widget Configuration &amp; Quote</h2>
+
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab active" id="tabDebridge" role="tab" aria-selected="true">
+            deBridge DLN (Cross-Chain)
+          </button>
+          <button type="button" class="tab" id="tabCow" role="tab" aria-selected="false">
+            CoW Protocol (MEV-Protected)
+          </button>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="amountInput">Input Amount (USDC)</label>
+            <input id="amountInput" type="number" min="1" step="1" value="100" />
+          </div>
+          <div class="field hidden" id="cowChainField">
+            <label for="cowChain">CoW Network</label>
+            <select id="cowChain">
+              <option value="base">Base (8453) · Ultra-low gas</option>
+              <option value="mainnet">Ethereum Mainnet (1)</option>
+            </select>
+          </div>
+          <div class="field" id="debridgeRouteField">
+            <label for="debridgeRoute">Route</label>
+            <select id="debridgeRoute">
+              <option value="base-arb">Base USDC → Arbitrum USDC</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="feeBpsRange">
+            <span>Affiliate Fee (<span id="feeBpsLabel">50</span> bps = <span id="feePctLabel">0.50%</span>)</span>
+            <span id="feeCapLabel">deBridge max: 1,000 bps</span>
+          </label>
+          <input id="feeBpsRange" type="range" min="1" max="1000" value="50" />
+        </div>
+
+        <div class="field">
+          <label for="recipientInput">Affiliate Fee Recipient (Multisig Placeholder)</label>
+          <input id="recipientInput" type="text" value="0x0000000000000000000000000000000000000002" />
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="brandNameInput">White-Label Brand Name</label>
+            <input id="brandNameInput" type="text" value="Your Wallet / Bot Swap" />
+          </div>
+          <div class="field">
+            <label for="accentSelect">Theme Accent</label>
+            <select id="accentSelect">
+              <option value="#22d3ee">Cyan (Default)</option>
+              <option value="#34d399">Emerald</option>
+              <option value="#a78bfa">Violet</option>
+              <option value="#fb923c">Amber</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="button" class="btn" id="fetchQuoteBtn">Fetch Live Quote (with Verified Fallback)</button>
+
+        <div id="railNotice" class="notice ok">
+          <strong>deBridge DLN:</strong> <code>affiliateFeePercent</code> is deducted automatically inside the order quote.
+          On EVM chains, payouts settle directly to your <code>affiliateFeeRecipient</code> wallet per filled order (Solana requires claim).
+        </div>
+      </section>
+
+      <section class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap;">
+          <h2 style="margin:0;">Quote Output &amp; Fee Audit</h2>
+          <span id="dataSourcePill" class="status-pill snap">Snapshot · 2026-12-22</span>
+        </div>
+
+        <div class="kv-list" id="quoteSummary"></div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;">
+          <strong style="font-size:0.82rem;color:var(--muted);">INTEGRATION PAYLOAD (NO PRIVATE KEYS)</strong>
+          <button type="button" class="btn btn-ghost" id="copyPayloadBtn">Copy JSON</button>
+        </div>
+        <pre id="payloadPreview"></pre>
+
+        <h2 style="margin:18px 0 8px;">Monthly Revenue Estimator</h2>
+        <div class="field" style="margin-bottom:6px;">
+          <label for="volumeInput">Monthly Swap Volume (USD)</label>
+          <input id="volumeInput" type="number" min="1000" step="10000" value="250000" />
+        </div>
+        <div class="revenue-box">
+          <div class="stat">
+            <div class="val" id="revMonthly">$1,250</div>
+            <div class="lbl">Est. Monthly Fee</div>
+          </div>
+          <div class="stat">
+            <div class="val" id="revAnnual">$15,000</div>
+            <div class="lbl">Annualized Run-Rate</div>
+          </div>
+          <div class="stat">
+            <div class="val" id="revPayback">~2 mo</div>
+            <div class="lbl">Payback @ $2.5k Setup</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>
+        White-label integration: <strong>$1,500–$4,000</strong> fixed scope · 48h–5d delivery · USDC multisig settlement
+      </div>
+      <div>
+        <a href="https://klintworthbowthorpe.xyz" target="_blank" rel="noopener noreferrer">klintworthbowthorpe.xyz</a>
+        ·
+        <a href="mailto:hello@klintworthbowthorpe.cv">hello@klintworthbowthorpe.cv</a>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

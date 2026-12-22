@@ -1,0 +1,11 @@
+{
+  "name": "debridge-cow-affiliate-widget",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-dependency white-label cross-chain (deBridge DLN) and MEV-protected (CoW Protocol) swap quote widget with transparent affiliate fee configuration.",
+  "scripts": {
+    "test": "node scripts/validate.mjs"
+  },
+  "license": "MIT"
+}
